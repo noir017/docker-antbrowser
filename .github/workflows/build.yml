@@ -70,7 +70,9 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: stable
+          # Wails CLI v2.12.0 cannot generate bindings under Go 1.27
+          # ("package ... without types was imported"); stay on the newest 1.26 patch.
+          go-version: '1.26.x'
 
       - name: Setup Node
         uses: actions/setup-node@v4
