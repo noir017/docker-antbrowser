@@ -16,7 +16,7 @@ on:
       app_ref:
         description: Branch, tag or SHA of the source repository
         required: false
-        default: master
+        default: dev
         type: string
 
 permissions:
@@ -28,7 +28,7 @@ concurrency:
 
 env:
   APP_REPO: ${{ inputs.app_repo || 'noir017/Ant-Browser' }}
-  APP_REF: ${{ inputs.app_ref || 'master' }}
+  APP_REF: ${{ inputs.app_ref || 'dev' }}
 
 jobs:
   test:

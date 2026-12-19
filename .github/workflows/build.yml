@@ -17,7 +17,7 @@ on:
       app_ref:
         description: Branch, tag or SHA of the source repository
         required: false
-        default: master
+        default: dev
         type: string
       image_tag:
         description: Extra image tag to publish, for example 1.6.0
@@ -36,7 +36,7 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository_owner }}/ant-browser
   APP_REPO: ${{ inputs.app_repo || 'noir017/Ant-Browser' }}
-  APP_REF: ${{ inputs.app_ref || 'master' }}
+  APP_REF: ${{ inputs.app_ref || 'dev' }}
 
 jobs:
   build:
