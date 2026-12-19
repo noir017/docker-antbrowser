@@ -21,8 +21,15 @@ LABEL org.opencontainers.image.licenses="NOASSERTION"
 # certificate and crypto handling, and none of them are in the base image or in
 # webkit2gtk's dependency closure. Without it a core exits immediately at launch
 # with a bare loader error, which surfaces only as "the instance won't start".
+#
+# ALSA (libasound.so.2) is the same story: Chromium links it, and it used to come in
+# only via webkit2gtk -> libflite1, which newer trixie webkit2gtk no longer pulls.
+# The package is libasound2t64 on trixie (amd64 base) and libasound2 on bookworm
+# (arm64 base), so pick whichever this base offers.
 RUN apt-get update \
+ && alsa="$(apt-cache show libasound2t64 >/dev/null 2>&1 && echo libasound2t64 || echo libasound2)" \
  && apt-get -y install --no-install-recommends \
+      "$alsa" \
       libwebkit2gtk-4.1-0 \
       libgtk-3-0 \
       libayatana-appindicator3-1 \
