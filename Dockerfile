@@ -3,7 +3,11 @@
 # Ant Browser is a Wails desktop app (GTK3 + WebKit2GTK), not a web service, so it
 # needs a real X display. The ich777 noVNC base image already ships TurboVNC,
 # fluxbox, websockify and noVNC, which is exactly the setup docker-brave uses.
-FROM ich777/novnc-baseimage
+#
+# Pinned to the digest the 2026-11-20 image was built from. The 2026-12-09 amd64
+# rebuild of :latest no longer pulls in libasound2t64, so Chromium cores lose
+# libasound.so.2; bump the digest only together with an explicit alsa install.
+FROM ich777/novnc-baseimage@sha256:215f3b58738422f58e21bb9e23f64ec68e87d5a1cab1c043521e61ebe045281c
 
 LABEL org.opencontainers.image.title="Ant Browser"
 LABEL org.opencontainers.image.description="Ant Browser (multi-profile browser launcher) over noVNC"
