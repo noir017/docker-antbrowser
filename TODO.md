@@ -2,7 +2,7 @@
 
 ## P0
 
-- [x] build.yml、test.yml 的默认源码 ref 由 master 改为 dev：push 到本仓库 master 会按 app_ref=master 构建并推 `:latest`，而 Ant-Browser 的 master 是不含 MCP/Cloak 的旧版。改好前，推 master 的提交都要带 `[skip ci]`。出处：.github/workflows/build.yml:3-8,20,39，.github/workflows/test.yml:19,31
+- [x] build.yml、test.yml 的默认源码 ref 由 master 改为 dev：push 到本仓库 master 会按 app_ref=master 构建并推 `:latest`，而 Ant-Browser 的 master 是不含 MCP/Cloak 的旧版。改好前，推 master 的提交都要带 `[skip ci]`。出处：.github/workflows/build.yml:3-8,20,39，.github/workflows/test.yml:19,31（6bb8779 完成）
 
 ## P1
 
